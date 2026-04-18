@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { AnimatePresence } from 'framer-motion'
 import Navbar from './components/Navbar'
 import DiagnosticModal from './components/DiagnosticModal'
 import Hero from './sections/Hero'
@@ -18,7 +19,7 @@ export default function App() {
   }, [])
 
   return (
-    <main className="min-h-screen bg-[#07070f] text-white">
+    <main className="min-h-screen bg-[#07070f] text-white overflow-x-hidden">
       <Navbar onOpenModal={() => setModalOpen(true)} />
       <Hero onOpenModal={() => setModalOpen(true)} />
       <HowItWorks />
@@ -26,7 +27,9 @@ export default function App() {
       <Results />
       <CTA onOpenModal={() => setModalOpen(true)} />
       <Footer />
-      <DiagnosticModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
+      <AnimatePresence>
+        {modalOpen && <DiagnosticModal onClose={() => setModalOpen(false)} />}
+      </AnimatePresence>
     </main>
   )
 }

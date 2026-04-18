@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion'
+
 const problems = [
   {
     emoji: '📦',
@@ -25,60 +27,98 @@ const problems = [
   },
 ]
 
+const fadeUp = {
+  hidden: { opacity: 0, y: 32 },
+  visible: { opacity: 1, y: 0 },
+}
+
 export default function WhatWeSolve() {
   return (
-    <section id="que-resolvemos" className="py-24 px-6 bg-[#0a0a14]">
+    <section id="que-resolvemos" className="py-20 sm:py-24 px-4 sm:px-6 bg-[#0a0a14]">
       <div className="max-w-5xl mx-auto">
-        {/* Label */}
-        <span className="text-[#6366f1] text-xs font-medium tracking-widest uppercase mb-4 block text-center">
-          QUÉ RESOLVEMOS
-        </span>
-
-        {/* Título */}
-        <h2 className="font-['Syne'] font-extrabold text-4xl md:text-5xl text-white text-center mb-4">
-          Problemas reales que te cuestan dinero cada día.
-        </h2>
-
-        {/* Subtítulo */}
-        <p className="text-gray-500 text-center mb-16">
-          Si tu restaurante tiene alguno de estos problemas, estamos hablando del mismo idioma.
-        </p>
+        {/* Header */}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-80px' }}
+          variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
+        >
+          <motion.span
+            variants={fadeUp}
+            transition={{ duration: 0.5, ease: 'easeOut' }}
+            className="text-[#6366f1] text-xs font-medium tracking-widest uppercase mb-4 block text-center"
+          >
+            QUÉ RESOLVEMOS
+          </motion.span>
+          <motion.h2
+            variants={fadeUp}
+            transition={{ duration: 0.5, ease: 'easeOut' }}
+            className="font-['Plus_Jakarta_Sans'] font-extrabold text-3xl sm:text-4xl md:text-5xl text-white text-center mb-4"
+          >
+            Problemas reales que te cuestan dinero cada día.
+          </motion.h2>
+          <motion.p
+            variants={fadeUp}
+            transition={{ duration: 0.5, ease: 'easeOut' }}
+            className="text-gray-500 text-center mb-12 sm:mb-16 max-w-xl mx-auto"
+          >
+            Si tu restaurante tiene alguno de estos problemas, estamos hablando del mismo idioma.
+          </motion.p>
+        </motion.div>
 
         {/* Tarjetas */}
-        <div className="grid md:grid-cols-2 gap-5">
+        <motion.div
+          className="grid sm:grid-cols-2 gap-4 sm:gap-5"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-60px' }}
+          variants={{ visible: { transition: { staggerChildren: 0.08 } } }}
+        >
           {problems.map((problem) => (
-            <div
+            <motion.div
               key={problem.title}
-              className="bg-white/5 border border-white/10 rounded-2xl p-7 hover:border-[#6366f1]/30 hover:bg-white/[0.07] transition-all duration-300 group"
+              variants={fadeUp}
+              transition={{ duration: 0.5, ease: 'easeOut' }}
+              whileHover={{ scale: 1.02, borderColor: 'rgba(99,102,241,0.35)' }}
+              className="bg-white/5 border border-white/10 rounded-2xl p-5 sm:p-7 cursor-default"
             >
               <div className="text-2xl mb-4">{problem.emoji}</div>
-              <h3 className="font-['Syne'] font-bold text-lg text-white mb-2">
+              <h3 className="font-['Plus_Jakarta_Sans'] font-bold text-base sm:text-lg text-white mb-2">
                 {problem.title}
               </h3>
               <p className="text-gray-400 text-sm leading-relaxed">
                 {problem.description}
               </p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
         {/* Banner CTA */}
-        <div className="mt-12 bg-[#6366f1]/10 border border-[#6366f1]/20 rounded-2xl p-8 text-center">
-          <p className="text-white font-['Syne'] font-bold text-xl mb-2">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.5, ease: 'easeOut', delay: 0.2 }}
+          className="mt-10 sm:mt-12 bg-[#6366f1]/10 border border-[#6366f1]/20 rounded-2xl p-6 sm:p-8 text-center"
+        >
+          <p className="text-white font-['Plus_Jakarta_Sans'] font-bold text-lg sm:text-xl mb-2">
             ¿Tu restaurante tiene alguno de estos problemas?
           </p>
           <p className="text-gray-400 mb-6 text-sm">
             Agenda una llamada de 20 minutos y lo analizamos juntos, sin costo.
           </p>
-          <a
-            href="https://wa.me/525573898570?text=Hola%20Operix%2C%20quiero%20mi%20diagn%C3%B3stico%20gratuito"
+          <motion.a
+            href="https://wa.me/525579701379?text=Hola%20Operix%2C%20quiero%20mi%20diagn%C3%B3stico%20gratuito"
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-[#6366f1] hover:bg-[#4f46e5] text-white px-8 py-3 rounded-full font-medium transition-all duration-200 hover:scale-105 inline-block"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.97 }}
+            transition={{ duration: 0.15 }}
+            className="bg-[#6366f1] hover:bg-[#4f46e5] text-white px-6 sm:px-8 py-3 rounded-full font-medium inline-block cursor-pointer shadow-lg shadow-[#6366f1]/20"
           >
             Agenda tu diagnóstico gratis →
-          </a>
-        </div>
+          </motion.a>
+        </motion.div>
       </div>
     </section>
   )

@@ -1,6 +1,6 @@
-export default function DiagnosticModal({ isOpen, onClose }) {
-  if (!isOpen) return null
+import { motion } from 'framer-motion'
 
+export default function DiagnosticModal({ onClose }) {
   const handleSubmit = (e) => {
     e.preventDefault()
     const nombre = e.target.m_nombre.value
@@ -18,73 +18,85 @@ Ciudad: ${ciudad}
 Mayor problema: ${problema || 'No especificado'}`
 
     window.open(
-      `https://wa.me/525573898570?text=${encodeURIComponent(mensaje)}`,
+      `https://wa.me/525579701379?text=${encodeURIComponent(mensaje)}`,
       '_blank'
     )
     onClose()
   }
 
   return (
-    <div
-      className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center"
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+      className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center"
       onClick={onClose}
     >
-      <div
-        className="bg-[#0f0f1f] border border-white/10 rounded-2xl p-8 max-w-md w-full mx-4 relative"
+      <motion.div
+        initial={{ opacity: 0, y: 60, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 60, scale: 0.97 }}
+        transition={{ duration: 0.3, ease: 'easeOut' }}
+        className="bg-[#0f0f1f] border border-white/10 rounded-t-2xl sm:rounded-2xl p-5 sm:p-8 w-full sm:max-w-md sm:mx-4 relative overflow-y-auto max-h-[92svh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Botón cerrar */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors text-xl leading-none"
+          className="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors text-xl leading-none cursor-pointer w-8 h-8 flex items-center justify-center"
           aria-label="Cerrar"
         >
           ✕
         </button>
 
-        <h2 className="font-['Syne'] font-bold text-xl text-white mb-1">
+        <h2 className="font-['Plus_Jakarta_Sans'] font-bold text-xl text-white mb-1 pr-8">
           Cuéntanos sobre tu restaurante
         </h2>
-        <p className="text-gray-500 text-sm mb-6">
+        <p className="text-gray-500 text-sm mb-5 sm:mb-6">
           Prepararemos tu sesión de análisis
         </p>
 
         <form onSubmit={handleSubmit}>
           <label htmlFor="m_nombre" className="text-xs text-gray-400 mb-1 block">
-            Nombre completo
+            Nombre completo <span className="text-[#6366f1]">*</span>
           </label>
           <input
             id="m_nombre"
             required
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#6366f1]/50 mb-4"
+            autoComplete="name"
+            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#6366f1]/60 mb-4 transition-colors duration-200"
           />
 
           <label htmlFor="m_resto" className="text-xs text-gray-400 mb-1 block">
-            Nombre del restaurante
+            Nombre del restaurante <span className="text-[#6366f1]">*</span>
           </label>
           <input
             id="m_resto"
             required
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#6366f1]/50 mb-4"
+            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#6366f1]/60 mb-4 transition-colors duration-200"
           />
 
           <label htmlFor="m_whatsapp" className="text-xs text-gray-400 mb-1 block">
-            WhatsApp
+            WhatsApp <span className="text-[#6366f1]">*</span>
           </label>
           <input
             id="m_whatsapp"
             type="tel"
             required
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#6366f1]/50 mb-4"
+            autoComplete="tel"
+            inputMode="tel"
+            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#6366f1]/60 mb-4 transition-colors duration-200"
           />
 
           <label htmlFor="m_ciudad" className="text-xs text-gray-400 mb-1 block">
-            Ciudad
+            Ciudad <span className="text-[#6366f1]">*</span>
           </label>
           <input
             id="m_ciudad"
             required
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#6366f1]/50 mb-4"
+            autoComplete="address-level2"
+            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#6366f1]/60 mb-4 transition-colors duration-200"
           />
 
           <label htmlFor="m_problema" className="text-xs text-gray-400 mb-1 block">
@@ -92,7 +104,7 @@ Mayor problema: ${problema || 'No especificado'}`
           </label>
           <select
             id="m_problema"
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#6366f1]/50 mb-6"
+            className="w-full bg-[#1a1a2e] border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#6366f1]/60 mb-5 sm:mb-6 transition-colors duration-200 cursor-pointer appearance-none"
           >
             <option value="">Selecciona una opción</option>
             <option>Control de inventario y merma</option>
@@ -102,14 +114,17 @@ Mayor problema: ${problema || 'No especificado'}`
             <option>No sé exactamente cuál es mi problema</option>
           </select>
 
-          <button
+          <motion.button
             type="submit"
-            className="bg-[#6366f1] hover:bg-[#4f46e5] text-white w-full py-3 rounded-xl font-medium transition-all duration-200"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ duration: 0.15 }}
+            className="bg-[#6366f1] hover:bg-[#4f46e5] text-white w-full py-3.5 rounded-xl font-medium transition-colors duration-200 cursor-pointer"
           >
             Quiero mi diagnóstico gratuito →
-          </button>
+          </motion.button>
         </form>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   )
 }

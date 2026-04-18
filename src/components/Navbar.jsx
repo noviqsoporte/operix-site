@@ -29,7 +29,7 @@ export default function Navbar({ onOpenModal }) {
     >
       <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* Logo */}
-        <a href="/" className="font-['Syne'] font-extrabold text-2xl tracking-tight">
+        <a href="/" className="font-['Plus_Jakarta_Sans'] font-extrabold text-2xl tracking-tight">
           <span className="text-white">OPER</span>
           <span className="text-[#6366f1]">IX</span>
         </a>
